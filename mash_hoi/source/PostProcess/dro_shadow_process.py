@@ -16,22 +16,12 @@ pl.seed_everything(42)
 
 
 if __name__ == "__main__":
-<<<<<<< Updated upstream
     mash_root = "/data/yxz/MASH-HOI/MASH/mash_hoi/Results/MASH/exp_ddpm_dga_loss_dro_handcmap"
 
     urdf_path = "/data2/yxz/DATASET/assets_clean/shadow/urdf/sr_grasp_description/urdf/shadowhand.urdf"
     part_path = "/data2/yxz/DATASET/assets_clean/shadow/urdf/sr_grasp_description/meshes"
 
     template_info_path = "/data2/yxz/DATASET/template_info/sphere_shadow_template.npy"
-=======
-    # mash_root = "/data/yxz/MASH-HOI/MASH/mash_hoi/Results/MASH/exp_ddpm_graph_dro"
-    mash_root = "/data/yxz/MyProjects/MASH-HOI/MASH-HOI/mash_hoi/Results/MASH/exp_ddpm_phys_dgn_finetune_grab/shadow"
-
-    urdf_path = "/data/yxz/MyProjects/DATASET/assets_clean/shadow/urdf/sr_grasp_description/urdf/shadowhand.urdf"
-    part_path = "/data/yxz/MyProjects/DATASET/assets_clean/shadow/urdf/sr_grasp_description/meshes"
-
-    template_info_path = "/data/yxz/MyProjects/DATASET/template_info/sphere_shadow_template.npy"
->>>>>>> Stashed changes
     hand_template = np.load(template_info_path, allow_pickle=True)[()]
     barycentric_coords = hand_template["barycentric_coords"]
     submesh_num = hand_template["submesh_num"]
@@ -39,15 +29,9 @@ if __name__ == "__main__":
     triangle_ids = hand_template["triangle_ids"]
     permutation = hand_template["permutation"]
 
-<<<<<<< Updated upstream
     original_root = "/data2/yxz/DATASET/DRO-data/data_urdf/object"
 
     target_root = "/data/yxz/MASH-HOI/MASH/mash_hoi/Results/Mesh/temp"
-=======
-    # original_root = "/home/yxz/MyProjects/DATASET/Original-Dataset/Original-DRO/data_urdf/object"
-
-    target_root = "/data/yxz/MyProjects/MASH-HOI/MASH-HOI/mash_hoi/Results/Mesh/exp_ddpm_phys_dgn_finetune_grab/shadow"
->>>>>>> Stashed changes
 
     os.makedirs(os.path.join(target_root, "mesh"), exist_ok=True)
     os.makedirs(os.path.join(target_root, "qpos"), exist_ok=True)
@@ -188,12 +172,5 @@ if __name__ == "__main__":
         all_qpos = np.stack(total_qpos)
         generated_results["sample_qpos"][name] = all_qpos
 
-<<<<<<< Updated upstream
-    # with open(os.path.join(target_root, "res_DRO-shadow-graphdiff-pe-decoder.pkl"), 'wb') as f:
-    #     pickle.dump(generated_results, f)
-=======
-    with open(os.path.join(target_root, "res_DRO-shadow-finetune.pkl"), 'wb') as f:
+    with open(os.path.join(target_root, "res_DRO-shadow-handcmap.pkl"), 'wb') as f:
         pickle.dump(generated_results, f)
->>>>>>> Stashed changes
-
-
